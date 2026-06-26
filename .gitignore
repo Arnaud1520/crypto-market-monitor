@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+
+venv/
+.env
+
+stats.json
+
+.vscode/
+
+mongo_data/
+
+node_modules/
+
+*.log

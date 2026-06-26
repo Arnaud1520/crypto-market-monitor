@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Crypto Market Monitor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>⚙️ Crypto Market Monitor — Real-Time Pipeline</h1>
+    <div class="badges">
+      <span>Binance</span>
+      <span>Coinbase</span>
+      <strong>● LIVE</strong>
+    </div>
+  </header>
+
+  <div class="ticker">
+    <span>BTC/USDT <b id="top-btc">$0</b></span>
+    <span>BTC-USD Coinbase <b id="top-coinbase">$0</b></span>
+    <span>Spread <b id="top-spread">$0</b></span>
+  </div>
+
+  <section class="cards">
+    <div class="card">
+      <h3>BTC/USDT — Prix actuel</h3>
+      <p id="price">$0</p>
+      <small>Binance live</small>
+    </div>
+
+    <div class="card">
+      <h3>Vol glissant 5 min</h3>
+      <p id="volume">$0</p>
+      <small>BTC + USD</small>
+    </div>
+
+    <div class="card">
+      <h3>Trades / seconde</h3>
+      <p id="tps">0</p>
+      <small>Binance + Coinbase</small>
+    </div>
+
+    <div class="card warning">
+      <h3>Anomalies détectées</h3>
+      <p id="alerts-count">0</p>
+      <small>Dernières 10 min</small>
+    </div>
+  </section>
+
+  <main class="grid">
+    <section class="panel chart-panel">
+      <h2>📈 Prix BTC/USDT — fenêtre glissante</h2>
+      <canvas id="priceChart"></canvas>
+    </section>
+
+    <section class="panel">
+      <h2>〽️ Trades récents</h2>
+      <ul id="trades"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>⚡ Alertes temps réel</h2>
+      <ul id="alerts"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>🖥 Pipeline — Santé système</h2>
+      <p>WebSocket Binance <span class="green">● connecté</span></p>
+      <p>WebSocket Coinbase <span class="green">● connecté</span></p>
+      <p>Kafka Broker <span id="kafka-status" class="green">● actif</span></p>
+      <p>Consumer Group <span id="consumer-status" class="green">● running</span></p>
+      <p>MongoDB <span id="db-status" class="green">● connecté</span></p>
+    </section>
+  </main>
+
+  <footer>
+    FastAPI · WebSocket · Kafka · MongoDB · Chart.js
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
